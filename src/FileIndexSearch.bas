@@ -311,6 +311,11 @@ Public Sub SearchFileIndex()
     Dim summary As String
     Dim prevScreen As Boolean
 
+    ' Bring the index up to date first. Only folders whose timestamp has moved
+    ' get read, so this is normally a moment - and it rebuilds the table when
+    ' something actually changed, which is why we look the table up after.
+    If FI_REFRESH_ON_SEARCH Then RefreshFileIndexQuiet
+
     Set lo = FI_FindTable()
     If lo Is Nothing Then
         MsgBox "There is no file index in this workbook yet." & vbCrLf & vbCrLf & _
