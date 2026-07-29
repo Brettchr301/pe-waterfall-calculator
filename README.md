@@ -53,6 +53,17 @@ Leave ceiling blank for the last tier (no cap).
 - American waterfall netting handles the case where early deal gains generated carry but later losses mean the GP got overpaid. That's what the clawback is for.
 - All dates should be Excel serial dates. Don't paste text dates or it'll break.
 
+## Also in this repo
+
+`src/FileIndexBuilder.bas`, `src/FileIndexSearch.bas` and
+`src/FileIndexCache.bas` are a standalone set of modules, unrelated to the
+waterfall maths: point them at a folder and they index every file underneath it
+into a searchable Excel table - clickable links to the file and its folder,
+dates, and the folder branch split into columns so you can filter to a branch.
+The index is cached in an Access database, so refreshes only re-read the folders
+that changed. Useful for finding the deal docs behind the numbers. See
+[docs/FILE_INDEX.md](docs/FILE_INDEX.md).
+
 ## License
 
 MIT License
